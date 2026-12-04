@@ -14,7 +14,7 @@ from .fluned_mesh_utils import (
     generate_triangularized_h5m_um_mesh,
     generate_triangularized_scalar_mesh,
     get_vtk_celldata_array,
-    get_vtk_dimensions,
+    get_vtk_bounds,
     get_vtk_volumes,
     mesh_ints_from_bounds,
     sample_vtk,
@@ -52,6 +52,9 @@ class oFoamFluned(oFoamBase):
         self.get_time_treatment()
         self.read_volumes()
         self.read_t()
+
+        # compute mesh volume
+        self.volume_m3 = math.fsum(self.volumes)
 
         # fetch average concentrations
         self.average_td_atoms_m3, _, _ = get_post_process_list(
@@ -91,7 +94,7 @@ class oFoamFluned(oFoamBase):
         else:
             launch_foam_to_vtk(str(self.path))
         self.vtk_file_path = self.get_vtk_file(self.path / "VTK")
-        self.vtk_dimensions, self.volume_m3 = get_vtk_dimensions(self.vtk_file_path)
+        self.vtk_dimensions = get_vtk_bounds(self.vtk_file_path)
 
         # generate stl file with the external surface
         generate_external_stl(self.vtk_file_path, self.results_folder)

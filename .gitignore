@@ -4,6 +4,7 @@ docs/source/_build
 
 
 linux64GccDPInt32Opt/
+/FLUNED-solver/Make/*-spack/
 .vscode/
 .pytest_cache/
 *.egg-info/

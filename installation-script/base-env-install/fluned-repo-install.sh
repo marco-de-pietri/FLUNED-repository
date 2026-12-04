@@ -1,10 +1,10 @@
 #!/bin/bash
 
 # Define variables
-INSTALL_DIR="$HOME/repos"
+repos_dir="$HOME/repos"
 
 # Navigate to the home directory
-mkdir -p "$INSTALL_DIR" && cd "$INSTALL_DIR"
+mkdir -p "$repos_dir" && cd "$repos_dir"
 
 #check for zsh usage
 case "$(basename "$SHELL")" in
@@ -51,7 +51,7 @@ else
 fi
 
 # Navigate to the cloned repository
-cd "$INSTALL_DIR/FLUNED-repository"
+cd "$repos_dir/FLUNED-repository"
 
 #  Install uv
 echo "Installing required dependencies..."
@@ -65,7 +65,7 @@ uv tool install . --python 3.13
 
 # Compile the FLUNED-solver (wmake requires the OpenFOAM environment to be sourced)
 echo "Compiling FLUNED-solver..."
-cd "$INSTALL_DIR/FLUNED-repository/FLUNED-solver"
+cd "$repos_dir/FLUNED-repository/FLUNED-solver"
 wmake
 
 echo "Installation and compilation completed successfully."

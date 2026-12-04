@@ -1,23 +1,22 @@
 #!/bin/bash
 
+set -e
+
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cases_folder="$script_dir/cases"
 manifest_file="$script_dir/cases_manifest.txt"
 
-while IFS= read -r line || [[ -n "$line" ]]; do
-  [[ -z "${line//[[:space:]]/}" || "$line" =~ ^[[:space:]]*# ]] && continue
-
-  dir="${line%%|*}"
-  options=""
-  if [[ "$line" == *"|"* ]]; then
-    options="${line#*|}"
+# Each manifest row contains a case directory and optional flags, separated by |.
+while IFS='|' read -r case_dir options || [[ -n "$case_dir" || -n "$options" ]]; do
+  if [[ "$case_dir" =~ ^[[:space:]]*$ || "$case_dir" =~ ^[[:space:]]*# ]]; then
+    continue
   fi
 
-  case_path="$cases_folder$dir"
+  # Split the space-separated flags into individual arguments.
+  read -r -a args <<< "$options"
 
-  if [[ -n "$options" ]]; then
-    (cd "$case_path" && fluned-post $options)
-  else
-    (cd "$case_path" && fluned-post)
-  fi
+  # Run inside the case directory so fluned-post can find the simulation files.
+  (
+    cd "$script_dir/cases$case_dir"
+    fluned-post "${args[@]}"
+  )
 done <"$manifest_file"

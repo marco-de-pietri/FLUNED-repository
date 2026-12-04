@@ -183,18 +183,9 @@ def sample_vtk(vtk_file, dataset_name, coordinates):
     return sampled_dataset
 
 
-def get_vtk_dimensions(vtk_path):
-    """
-    this function reads the unstructured mesh and get the cartesian
-    boundaries
-    """
-
-    mesh = pv.read(vtk_path)
-
-    bounds = mesh.bounds
-    volume_m3 = mesh.volume
-
-    return bounds, volume_m3
+def get_vtk_bounds(vtk_path):
+    """Return the Cartesian bounds of the exported mesh."""
+    return pv.read(vtk_path).bounds
 
 
 def get_vtk_volumes(file_path: str) -> np.ndarray:

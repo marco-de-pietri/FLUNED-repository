@@ -2,22 +2,18 @@
 Installation
 ============
 
+FLUNED runs on Ubuntu, including Ubuntu on WSL2, and requires OpenFOAM v12. Both installation scripts compile the FLUNED solver and install the Python pre- and post-processors.
 
-The recommeded installation method is running the  installation script present in the ``FLUNED-Repository/installation-script/`` folder.
+Base environment
+----------------
 
-This script installs the required dependencies, compiles the FLUNED solver and install the python modules which expose the pre- and post-processor scripts.
-Users can also check the script and, if required, install the components with a different workflow or tooling.
-
-The FLUNED components needs to run in a linux environment (linux or WSL2 in windows). FLUNED requires the installation of OpenFOAM v12, on which it is based. 
-The installation script uses the uv python package manager for the python supporting scripts.
-
-The simplest way is to download the script and run it with the following commands:
+This script installs OpenFOAM v12 with apt and the FLUNED Python tools with uv.
 
 1. Download
 
    .. code-block:: bash
 
-      wget https://raw.githubusercontent.com/marco-de-pietri/FLUNED-repository/refs/heads/main/installation-script/fluned-repo-install.sh
+      wget https://raw.githubusercontent.com/marco-de-pietri/FLUNED-repository/refs/heads/main/installation-script/base-env-install/fluned-repo-install.sh
 
 2. Make it executable
 
@@ -25,16 +21,49 @@ The simplest way is to download the script and run it with the following command
 
       chmod +x fluned-repo-install.sh
 
-3. Install it
+3. Run the installer
 
    .. code-block:: bash
 
       ./fluned-repo-install.sh
 
-4. Restart shell or source the .bashrc file
+4. Restart your shell or reload its startup file. For Bash, run
 
    .. code-block:: bash
 
       source ~/.bashrc
 
+Spack environment
+-----------------
 
+This script installs OpenFOAM v12, Python 3.13 and pip in the ``fluned-spack`` Spack environment. It installs the FLUNED Python tools in editable mode from the repository checkout.
+
+1. Download
+
+   .. code-block:: bash
+
+      wget https://raw.githubusercontent.com/marco-de-pietri/FLUNED-repository/refs/heads/main/installation-script/spack-env-install/fluned-repo-spack-install.sh
+
+2. Make it executable
+
+   .. code-block:: bash
+
+      chmod +x fluned-repo-spack-install.sh
+
+3. Run the installer
+
+   .. code-block:: bash
+
+      ./fluned-repo-spack-install.sh
+
+4. Restart your shell or reload its startup file. For Bash, run
+
+   .. code-block:: bash
+
+      source ~/.bashrc
+
+5. Activate the environment to use OpenFOAM 12
+
+   .. code-block:: bash
+
+      spack env activate fluned-spack
